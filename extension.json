@@ -1,0 +1,59 @@
+{
+  "manifest": 1,
+  "label": "Cohorte",
+  "minVersionLabel": "cohorte 2.5+",
+  "detect": {
+    "kind": "pathExists",
+    "path": "PIPELINE.md"
+  },
+  "panels": [
+    {
+      "id": "specs",
+      "label": "Specs",
+      "scope": "project",
+      "primitive": "table",
+      "paginated": false,
+      "emptyCopy": "no specs yet — /cohorte-spec writes the first one",
+      "columns": [
+        { "key": "id", "label": "Feature", "kind": "text", "weight": 2 },
+        { "key": "status", "label": "Status", "kind": "status" },
+        { "key": "branch", "label": "Branch", "kind": "text", "weight": 2 },
+        { "key": "title", "label": "Title", "kind": "text", "weight": 4 }
+      ],
+      "provider": {
+        "argv0": "cohorte",
+        "args": ["specs", "--porcelain"],
+        "output": {
+          "kind": "lines",
+          "separator": "\u001f",
+          "fields": ["id", "title", "status", "branch", "tone"],
+          "idField": "id"
+        }
+      }
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "scope": "project",
+      "primitive": "key-value",
+      "emptyCopy": "no pipeline installed here",
+      "provider": {
+        "argv0": "cohorte",
+        "args": ["doctor", "--panel"],
+        "output": { "kind": "json" }
+      }
+    },
+    {
+      "id": "cost",
+      "label": "Cost — last 30 days",
+      "scope": "project",
+      "primitive": "stat-row",
+      "emptyCopy": "no Claude Code transcripts for this project yet",
+      "provider": {
+        "argv0": "cohorte",
+        "args": ["metrics", "--days=30", "--panel"],
+        "output": { "kind": "json" }
+      }
+    }
+  ]
+}

@@ -11,9 +11,12 @@ commands in the consent dialog and know exactly what enabling it does.
 
 | Panel | Primitive | Command |
 | --- | --- | --- |
-| **Specs** | table | `cohorte specs --porcelain` |
-| **Health** | key-value | `cohorte doctor --panel` |
 | **Cost — last 30 days** | stat-row | `cohorte metrics --days=30 --panel` |
+| **Health** | key-value | `cohorte doctor --panel` |
+| **Specs** | table | `cohorte specs --porcelain` |
+
+They render in that order, and the order is the point: a project can have hundreds of specs,
+and a table that long would push the health report and the cost below the fold.
 
 The tab appears on any project with a **`PIPELINE.md`** at its root — i.e. one where
 `/cohorte-init-pipeline` has run. Every panel is read-only; nothing here writes to your repo.

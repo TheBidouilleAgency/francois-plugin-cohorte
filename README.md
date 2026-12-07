@@ -1,5 +1,10 @@
 # francois-plugin-cohorte
 
+> **Retired (December 2026).** Francois now reads cohorte natively — specs, health, cost and the company flow —
+> through cohorte's versioned `--json` outputs and `cohorte watch`; this extension is no longer needed.
+> `--panel`, which it relies on, is deprecated in cohorte 4.3.0 (it still works, with a warning) and removed in
+> cohorte 5.0. Uninstall it: `francois ext list` shows its id, then `francois ext remove <id>`. This repository is archived and kept for history.
+
 A [Francois](https://github.com/antoine-gmnz/francois) extension that puts your
 [cohorte](https://github.com/TheBidouilleAgency/cohorte) pipeline in the main pane: the spec
 board, the doctor report, and what the last 30 days of agent work cost.
